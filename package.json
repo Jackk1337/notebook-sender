@@ -1,6 +1,6 @@
 {
   "name": "notebook-sender",
-  "description": "Send Gmail, Docs, Slides, Sheets, Chat, Drive files and web pages to NotebookLM. Not affiliated with Google.",
+  "description": "Send Gmail, Docs, Slides, Sheets, Drive files and web pages to your NotebookLM notebooks. Not affiliated with Google.",
   "private": true,
   "version": "0.1.0",
   "type": "module",

@@ -11,7 +11,7 @@ export default defineConfig({
     name: 'Notebook Sender',
     short_name: 'Notebook Sender',
     description:
-      'Send Gmail, Docs, Slides, Sheets, Chat, Drive files and web pages to your NotebookLM notebooks. Not affiliated with Google.',
+      'Send Gmail, Docs, Slides, Sheets, Drive files and web pages to your NotebookLM notebooks. Not affiliated with Google.',
     homepage_url: 'https://github.com/Jackk1337/notebook-sender',
     permissions: [
       'storage',

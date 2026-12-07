@@ -233,7 +233,7 @@ function Tile() {
         <img src={iconUrl} alt="" />
         <h1>Notebook Sender</h1>
       </div>
-      <p>Send Gmail, Docs, Chat and web pages to NotebookLM in one click.</p>
+      <p>Send Gmail, Docs, Drive files and web pages to NotebookLM in one click.</p>
     </div>
   );
 }

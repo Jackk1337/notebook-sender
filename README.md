@@ -1,6 +1,6 @@
 # Notebook Sender
 
-**Works with NotebookLM.** A Chrome extension that adds a native-looking **Send to NotebookLM** button to Gmail, Google Docs, Slides, Sheets and Drive, and a menu item to Google Chat. On any other page, click the extension's toolbar icon.
+**Works with NotebookLM.** A Chrome extension that adds a native-looking **Send to NotebookLM** button to Gmail, Google Docs, Slides, Sheets and Drive. Google Chat support is coming soon. On any other page, click the extension's toolbar icon.
 
 Not affiliated with Google.
 
@@ -10,7 +10,7 @@ Not affiliated with Google.
 |---|---|
 | **Gmail** (button in the open email's toolbar) | The latest message or the whole thread (you choose), as text |
 | **Docs / Slides / Sheets** (button next to Share) | The file as a Google Drive source (stays linked). Falls back to a text copy |
-| **Chat** ("Send to NotebookLM" in a message's ⋮ menu) | That message, or its whole thread, with names and times |
+| **Chat** (coming soon: "Send to NotebookLM" in a message's ⋮ menu) | That message, or its whole thread. In progress: sender names and the thread panel aren't read correctly yet |
 | **Drive** (button in the selection bar) | Selected Docs, Slides, Sheets and PDFs as Drive sources |
 | **YouTube** (toolbar icon) | The video |
 | **Any web page** (toolbar icon) | The link (NotebookLM fetches it), or the page text if the link fails |

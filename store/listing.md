@@ -15,7 +15,7 @@ Upload `.output/notebook-sender-<version>-chrome.zip`, built with `npm run zip`.
 **Name** (taken from the package): Notebook Sender
 
 **Summary** (from the package, 132 characters max):
-> Send Gmail, Docs, Slides, Sheets, Chat, Drive files and web pages to your NotebookLM notebooks. Not affiliated with Google.
+> Send Gmail, Docs, Slides, Sheets, Drive files and web pages to your NotebookLM notebooks. Not affiliated with Google.
 
 **Category:** Productivity → Workflow & Planning
 
@@ -29,10 +29,10 @@ Works with NotebookLM. Send what you're reading in Google Workspace, or anywhere
 WHERE IT WORKS
 • Gmail: a button in the open email's toolbar. Send just that message, or the whole thread with every reply.
 • Google Docs, Slides and Sheets: a button next to Share adds the file as a linked Google Drive source, so NotebookLM can keep it in sync.
-• Google Chat: "Send to NotebookLM" in a message's ⋮ menu. Send the message, or its whole thread.
 • Google Drive: select Docs, Slides, Sheets or PDFs and send them together.
 • Any web page or YouTube video: click the toolbar icon. Sends the link, or the page text when a site needs you to be signed in.
 • Selected text: right-click → Send selection to NotebookLM.
+• Google Chat: coming soon. Send a single message, or a whole thread, from a message's ⋮ menu.
 
 PICK A NOTEBOOK
 Search your notebooks, see the ones you used recently first, or create a new notebook on the spot. You'll see a confirmation when it's added.
@@ -87,7 +87,7 @@ Notebook Sender sends content the user is viewing (an email, document, chat mess
 | Host permission: `mail.google.com` | Shows the "Send to NotebookLM" button in Gmail and reads the open email or thread when the user clicks it. |
 | Host permission: `docs.google.com` | Shows the button in Google Docs, Slides and Sheets and reads the file's ID and title (or exports its text if it can't be added as a Drive source) when the user clicks it. |
 | Host permission: `drive.google.com` | Shows the button in Google Drive when files are selected, and reads the selected files' IDs, names and types. |
-| Host permission: `chat.google.com` | Adds "Send to NotebookLM" to a message's menu in Google Chat and reads that message or its thread when the user chooses it. |
+| Host permission: `chat.google.com` | Google Chat support (early preview, listed as coming soon): adds "Send to NotebookLM" to a message's menu and reads that message or its thread only when the user chooses it. |
 
 **Are you using remote code?** No, I am not using remote code.
 
