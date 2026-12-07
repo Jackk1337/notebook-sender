@@ -1,0 +1,27 @@
+{
+  "name": "notebook-sender",
+  "description": "Send Gmail, Docs, Slides, Sheets, Chat, Drive files and web pages to NotebookLM. Not affiliated with Google.",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "zip": "wxt zip",
+    "compile": "tsc --noEmit",
+    "test": "vitest run",
+    "postinstall": "wxt prepare",
+    "store:images": "bash store/render-images.sh"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "happy-dom": "^21.0.4",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wxt": "^0.21.5"
+  },
+  "dependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "preact": "^11.3.0"
+  }
+}

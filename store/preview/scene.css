@@ -1,0 +1,55 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: 'Fira Sans', 'DejaVu Sans', sans-serif; color: #1f1f1f; -webkit-font-smoothing: antialiased; }
+
+.scene {
+  width: 1280px; height: 800px; overflow: hidden; position: relative;
+  background: radial-gradient(circle at 15% 20%, #e8f0fe 0, transparent 45%), linear-gradient(135deg, #f8fafd 0%, #d3e3fd 100%);
+  display: grid; grid-template-columns: 400px 1fr; gap: 40px; padding: 64px 56px 64px 72px; align-items: center;
+}
+.copy .brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 20px; color: #0b57d0; margin-bottom: 28px; }
+.copy .brand img { width: 40px; height: 40px; }
+.copy h1 { font-size: 44px; line-height: 1.12; font-weight: 700; letter-spacing: -0.5px; margin: 0 0 20px; }
+.copy p { font-size: 20px; line-height: 1.5; color: #444746; margin: 0; }
+
+/* Neutral app window (deliberately not any real product's UI). */
+.window {
+  position: relative; height: 640px; background: #fff; border-radius: 20px; overflow: hidden;
+  box-shadow: 0 24px 48px rgba(11, 87, 208, 0.18), 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.titlebar { height: 64px; display: flex; align-items: center; gap: 6px; padding: 0 16px 0 20px; border-bottom: 1px solid #e3e3e3; }
+.titlebar .dots { display: flex; gap: 6px; margin-right: 14px; }
+.titlebar .dots i { width: 11px; height: 11px; border-radius: 50%; background: #dadce0; display: block; }
+.titlebar .title { flex: 1; font-size: 17px; font-weight: 500; white-space: nowrap; }
+.titlebar .ghost { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
+.titlebar .ghost i { width: 20px; height: 20px; border-radius: 5px; border: 2px solid #9aa0a6; display: block; }
+.titlebar .pill { height: 40px; padding: 0 22px; border-radius: 20px; background: #e8eaed; display: flex; align-items: center; font-weight: 500; font-size: 15px; margin-left: 6px; }
+.highlight { position: relative; border-radius: 50%; box-shadow: 0 0 0 4px rgba(11, 87, 208, 0.25); }
+
+.page { padding: 36px 48px; }
+.bar { height: 12px; border-radius: 6px; background: #eceff3; margin: 0 0 14px; }
+.bar.h { height: 22px; width: 55%; background: #dfe3ea; margin-bottom: 26px; }
+.sender { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+.sender .avatar { width: 40px; height: 40px; border-radius: 50%; background: #c4eed0; }
+.sender .lines { flex: 1; }
+
+.overlay { position: absolute; inset: 64px 0 0 0; background: rgba(0, 0, 0, 0.18); }
+.dialog-slot { position: absolute; top: 92px; right: 40px; }
+.popup-slot { position: absolute; top: 72px; right: 24px; width: 380px; height: 540px; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 8px 28px rgba(0,0,0,.22); }
+.snack-slot { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; }
+.url { flex: 1; height: 36px; border-radius: 18px; background: #f1f3f4; display: flex; align-items: center; padding: 0 16px; color: #5f6368; font-size: 14px; }
+.ext { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.ext img { width: 20px; height: 20px; }
+.video { height: 300px; border-radius: 16px; background: linear-gradient(135deg, #3c4043, #1f1f1f); margin-bottom: 24px; display: flex; align-items: center; justify-content: center; }
+.video i { width: 0; height: 0; border-left: 34px solid #fff; border-top: 22px solid transparent; border-bottom: 22px solid transparent; opacity: .9; display: block; }
+
+/* Promo tile 440x280 */
+.tile {
+  width: 440px; height: 280px; overflow: hidden; padding: 36px;
+  background: linear-gradient(135deg, #0b57d0 0%, #0842a0 100%); color: #fff;
+  display: flex; flex-direction: column; justify-content: center; gap: 14px;
+}
+.tile .row { display: flex; align-items: center; gap: 14px; }
+.tile img { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+.tile h1 { font-size: 34px; margin: 0; font-weight: 700; letter-spacing: -0.3px; }
+.tile p { font-size: 18px; line-height: 1.4; margin: 0; color: #d3e3fd; }
