@@ -4,7 +4,14 @@ import { GLYPH_PATH, svg } from './icons';
 
 /** Where to put the button: inside `parent`, before `before` (or at the end), or floating. */
 export type Anchor =
-  | { parent: Element; before?: Node | null; size?: number; expand?: 'left' | 'right' }
+  | {
+      parent: Element;
+      before?: Node | null;
+      size?: number;
+      expand?: 'left' | 'right';
+      /** One of the app's own toolbar buttons: ours matches its height and vertical centre. */
+      alignWith?: Element | null;
+    }
   | { floating: true; position?: Partial<Pick<CSSStyleDeclaration, 'top' | 'right' | 'bottom' | 'left'>> };
 
 export interface ButtonOptions {
@@ -90,9 +97,13 @@ export function keepButtonInjected(ctx: ContentScriptContext, opts: ButtonOption
       document.body.append(createButton(opts, anchor).host);
       return;
     }
-    if (existing && existing.parentElement === anchor.parent) return;
-    existing?.remove();
-    anchor.parent.insertBefore(createButton(opts, anchor).host, anchor.before ?? null);
+    let host = existing;
+    if (!host || host.parentElement !== anchor.parent) {
+      existing?.remove();
+      host = createButton(opts, anchor).host;
+      anchor.parent.insertBefore(host, anchor.before ?? null);
+    }
+    if (anchor.alignWith) alignTo(host, anchor.alignWith);
   };
 
   const schedule = () => {
@@ -109,6 +120,24 @@ export function keepButtonInjected(ctx: ContentScriptContext, opts: ButtonOption
     document.querySelectorAll(`[${ATTR}="${opts.id}"]`).forEach((el) => el.remove());
   });
   sync();
+}
+
+/**
+ * Match a neighbouring toolbar button: same height (within sane limits) and the same
+ * vertical centre. Measuring beats hard-coded offsets because each app lines up its
+ * toolbar differently (Gmail aligns inline-blocks on their bottom edge, for example).
+ * Changing the host's style doesn't trigger the childList observer, so this can't loop.
+ */
+function alignTo(host: HTMLElement, ref: Element): void {
+  const r = ref.getBoundingClientRect();
+  if (!r.height) return; // not laid out yet; the next sync will retry
+  const size = Math.round(r.height);
+  if (size >= 28 && size <= 48 && host.style.getPropertyValue('--stn-size') !== `${size}px`) {
+    host.style.setProperty('--stn-size', `${size}px`);
+  }
+  const h = host.getBoundingClientRect();
+  const delta = r.top + r.height / 2 - (h.top + h.height / 2);
+  if (Math.abs(delta) >= 0.5) host.style.top = `${(parseFloat(host.style.top) || 0) + delta}px`;
 }
 
 /** True when the element is rendered and takes up space (Gmail keeps hidden copies of toolbars). */

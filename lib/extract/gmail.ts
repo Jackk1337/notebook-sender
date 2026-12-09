@@ -13,6 +13,8 @@ export const GMAIL_SELECTORS = {
   toolbar: 'div[gh="mtb"]',
   /** Row of button groups inside the toolbar. */
   toolbarRow: '.G-tF',
+  /** A native toolbar button (Archive, Delete…), used to line ours up with them. */
+  toolbarButton: '.T-I[role="button"]',
   /** An expanded message in the conversation. */
   message: 'div.adn[data-message-id]',
   sender: '.gD',

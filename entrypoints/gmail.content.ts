@@ -20,7 +20,8 @@ export default defineContentScript({
           warnedNoToolbar = true;
           return null;
         }
-        return { parent: toolbar.querySelector(GMAIL_SELECTORS.toolbarRow) ?? toolbar };
+        const row = toolbar.querySelector(GMAIL_SELECTORS.toolbarRow) ?? toolbar;
+        return { parent: row, alignWith: firstVisible(GMAIL_SELECTORS.toolbarButton, row) };
       },
       onClick: () => {
         const thread = findOpenThread();

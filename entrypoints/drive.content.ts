@@ -15,7 +15,9 @@ function findActionBarAnchor(): Anchor | null {
   const clear = firstVisible(CLEAR_SELECTION);
   const bar = clear?.closest('[role="toolbar"]') ?? clear?.parentElement?.parentElement;
   const firstAction = bar ? firstVisible(DRIVE_SELECTORS.actionBarButton, bar) : null;
-  if (firstAction?.parentElement) return { parent: firstAction.parentElement, before: firstAction, size: 40 };
+  if (firstAction?.parentElement) {
+    return { parent: firstAction.parentElement, before: firstAction, size: 40, alignWith: firstAction };
+  }
   return { floating: true };
 }
 
