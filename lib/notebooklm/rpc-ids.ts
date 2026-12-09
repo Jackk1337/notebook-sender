@@ -1,10 +1,10 @@
 /**
- * NotebookLM's private "batchexecute" RPC IDs and request layouts.
+ * Gemini Notebook's private "batchexecute" RPC IDs and request layouts.
  *
- * NotebookLM has no public API for consumer accounts, so these mirror what its
+ * Gemini Notebook has no public API for consumer accounts, so these mirror what its
  * own web app sends. They come from the open-source notebooklm-py project
  * (github.com/teng-lin/notebooklm-py, src/notebooklm/_web/…) and can change
- * whenever Google ships a new NotebookLM build.
+ * whenever Google ships a new Gemini Notebook build.
  *
  * If something breaks: open notebook.google.com, DevTools → Network, filter
  * "batchexecute", do the action by hand, and compare the `rpcids=` value and the
@@ -12,7 +12,7 @@
  */
 
 /**
- * NotebookLM's web address, tried in order. In late 2026 Google moved it from
+ * Gemini Notebook's web address, tried in order. In late 2026 Google moved it from
  * notebooklm.google.com to notebook.google.com (the "Gemini Notebook" rename);
  * the old address now 301-redirects. Both are kept in case that changes again.
  */
@@ -71,7 +71,7 @@ export const params = {
  */
 export const PROJECT_ROW = { title: 0, sources: 1, id: 2, emoji: 3 } as const;
 
-/** Drive MIME types NotebookLM accepts as Drive sources. */
+/** Drive MIME types Gemini Notebook accepts as Drive sources. */
 export const DRIVE_MIME = {
   document: 'application/vnd.google-apps.document',
   presentation: 'application/vnd.google-apps.presentation',

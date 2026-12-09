@@ -1,6 +1,6 @@
 # Notebook Sender
 
-**Works with NotebookLM.** A Chrome extension that adds a native-looking **Send to NotebookLM** button to Gmail, Google Docs, Slides, Sheets and Drive. Google Chat support is coming soon. On any other page, click the extension's toolbar icon.
+**Works with Gemini Notebook (formerly NotebookLM).** A Chrome extension that adds a native-looking **Send to Gemini Notebook** button to Gmail, Google Docs, Slides, Sheets and Drive. Google Chat support is coming soon. On any other page, click the extension's toolbar icon.
 
 Not affiliated with Google.
 
@@ -10,31 +10,31 @@ Not affiliated with Google.
 |---|---|
 | **Gmail** (button in the open email's toolbar) | The latest message or the whole thread (you choose), as text |
 | **Docs / Slides / Sheets** (button next to Share) | The file as a Google Drive source (stays linked). Falls back to a text copy |
-| **Chat** (coming soon: "Send to NotebookLM" in a message's ⋮ menu) | That message, or its whole thread. In progress: sender names and the thread panel aren't read correctly yet |
+| **Chat** (coming soon: "Send to Gemini Notebook" in a message's ⋮ menu) | That message, or its whole thread. In progress: sender names and the thread panel aren't read correctly yet |
 | **Drive** (button in the selection bar) | Selected Docs, Slides, Sheets and PDFs as Drive sources |
 | **YouTube** (toolbar icon) | The video |
-| **Any web page** (toolbar icon) | The link (NotebookLM fetches it), or the page text if the link fails |
+| **Any web page** (toolbar icon) | The link (Gemini Notebook fetches it), or the page text if the link fails |
 | **Selected text** (right-click) | The selection, as text |
 
 Clicking the button opens a notebook picker with search, recent notebooks first, and a way to create a new notebook.
 
-### NotebookLM has no public API
+### Gemini Notebook has no public API
 
-Consumer NotebookLM has no official API. The extension makes the same requests that notebooklm.google.com makes, using your signed-in session. **If Google changes NotebookLM, this can break.** Everything Google-specific is kept in a few places so it's quick to fix:
+Consumer Gemini Notebook has no official API. The extension makes the same requests that notebooklm.google.com makes, using your signed-in session. **If Google changes Gemini Notebook, this can break.** Everything Google-specific is kept in a few places so it's quick to fix:
 
-- `lib/notebooklm/rpc-ids.ts`: RPC IDs and request layouts. To check them, open NotebookLM (now at notebook.google.com), go to DevTools → Network, filter for `batchexecute`, do the action by hand, and compare.
+- `lib/notebooklm/rpc-ids.ts`: RPC IDs and request layouts. To check them, open Gemini Notebook (now at notebook.google.com), go to DevTools → Network, filter for `batchexecute`, do the action by hand, and compare.
 - `GMAIL_SELECTORS`, `CHAT_SELECTORS` and `DRIVE_SELECTORS` in `lib/extract/*.ts`, plus `SHARE_BUTTON` in `entrypoints/docs.content.ts`: where each button goes.
 
 ## Project layout
 
 ```
 entrypoints/
-  background.ts          The only part that talks to NotebookLM
+  background.ts          The only part that talks to Gemini Notebook
   popup/                 Toolbar popup (any website)
   gmail|docs|chat|drive.content.ts   One script per Google app: adds the button and reads content
   generic.content.ts     Reads a page's text; injected only when you use the popup
 lib/
-  notebooklm/            NotebookLM client (auth tokens, batchexecute, RPCs)
+  notebooklm/            Gemini Notebook client (auth tokens, batchexecute, RPCs)
   extract/               Pull content out of each app
   ui/                    Button injection, picker dialog, snackbar, styles
 tests/                   Unit tests (Vitest)
@@ -62,7 +62,7 @@ While `npm run dev` is running, changes reload on their own. If a Google tab doe
 ### Debugging
 
 - **Content scripts** (buttons, Gmail and Docs reading): open DevTools on the Google page and look in the Console.
-- **Background** (NotebookLM requests): on `chrome://extensions`, click **service worker** under the extension. Failed requests log as `[send-to-notebooklm]`.
+- **Background** (Gemini Notebook requests): on `chrome://extensions`, click **service worker** under the extension. Failed requests log as `[send-to-notebooklm]`.
 - **Popup**: right-click the popup → Inspect.
 
 ### Other commands

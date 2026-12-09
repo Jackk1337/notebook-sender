@@ -12,10 +12,10 @@ export default defineContentScript({
   main(ctx) {
     console.info('[send-to-notebooklm] Chat script loaded');
 
-    // "Send to NotebookLM" in each message's ⋮ (More actions) menu, below Forward.
+    // "Send to Gemini Notebook" in each message's ⋮ (More actions) menu, below Forward.
     addToGoogleMenus(ctx, {
       id: 'chat-message',
-      label: 'Send to NotebookLM',
+      label: 'Send to Gemini Notebook',
       insertAfter: /^forward/i,
       matchTrigger: findChatMessage,
       onSelect: (ref) => {

@@ -37,6 +37,34 @@ const Button = () => (
   </span>
 );
 
+/** Same as the hover rules in BUTTON_CSS, forced on (headless Chrome can't hover). */
+const FORCE_EXPANDED = `
+  button { max-width: 300px; background: var(--stn-primary-container); box-shadow: 0 1px 2px rgba(0,0,0,.2), 0 2px 6px 1px rgba(0,0,0,.1); }
+  .label { opacity: 1; }
+`;
+
+/** Check scene for the button's states (not a store image): ?scene=button */
+function ButtonStates() {
+  const Row = (p: { label: string; expand?: 'left'; forced?: boolean; children?: ComponentChildren }) => (
+    <div style="display:flex;align-items:center;gap:16px;height:72px;padding:0 24px;border-bottom:1px solid #e3e3e3">
+      <span style="width:200px;color:#444746;font-size:14px">{p.label}</span>
+      <div style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;position:relative">
+        <span class="ghost-icon" />
+        {p.children}
+        <Shadow css="" html={buttonMarkup() + (p.forced ? `<style>${FORCE_EXPANDED}</style>` : '')} hostAttrs={p.expand ? { expand: p.expand } : {}} style="display:inline-flex" />
+        <span class="pill-fake">Share</span>
+      </div>
+    </div>
+  );
+  return (
+    <div style="width:900px;background:#fff">
+      <Row label="Resting" />
+      <Row label="Hover (expands right)" forced />
+      <Row label="Hover (expands left, Docs)" expand="left" forced />
+    </div>
+  );
+}
+
 function PickerDialog(props: { label: string; choices?: PickerChoice[]; defaultChoice?: string; embedded?: boolean }) {
   const picker = (
     <Picker
@@ -108,7 +136,7 @@ function DocsScene() {
     <div class="scene">
       <Copy
         title="Docs, Slides and Sheets in one click"
-        text="A button next to Share adds the file to NotebookLM as a linked Drive source, so it can stay in sync."
+        text="A button next to Share adds the file to Gemini Notebook as a linked Drive source, so it can stay in sync."
       />
       <div class="window">
         <Titlebar title="Q3 planning" withButton pill="Share" />
@@ -207,7 +235,7 @@ function DoneScene() {
     <div class="scene">
       <Copy
         title="Pick a notebook. Done."
-        text="Search your notebooks, see recent ones first, or create a new one. Content goes straight to your own NotebookLM, with nothing in between."
+        text="Search your notebooks, see recent ones first, or create a new one. Content goes straight to your own Gemini Notebook, with nothing in between."
       />
       <div class="window">
         <Titlebar title="Customer interviews – summary" withButton pill="Share" />
@@ -233,7 +261,7 @@ function Tile() {
         <img src={iconUrl} alt="" />
         <h1>Notebook Sender</h1>
       </div>
-      <p>Send Gmail, Docs, Drive files and web pages to NotebookLM in one click.</p>
+      <p>Send Gmail, Docs, Drive files and web pages to Gemini Notebook in one click.</p>
     </div>
   );
 }
@@ -244,6 +272,7 @@ const scenes: Record<string, () => preact.JSX.Element> = {
   web: WebScene,
   done: DoneScene,
   tile: Tile,
+  button: ButtonStates,
 };
 
 const Scene = scenes[new URLSearchParams(location.search).get('scene') ?? 'docs'] ?? DocsScene;

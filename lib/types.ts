@@ -1,4 +1,4 @@
-/** A NotebookLM notebook as shown in the picker. */
+/** A notebook as shown in the picker. */
 export interface Notebook {
   id: string;
   title: string;
@@ -14,9 +14,9 @@ export type SourceInput =
   | { kind: 'drive'; fileId: string; mimeType: string; title: string };
 
 export type ErrorCode =
-  /** Not signed in to NotebookLM (or the chosen account isn't). */
+  /** Not signed in to Gemini Notebook (or the chosen account isn't). */
   | 'auth'
-  /** NotebookLM refused the request (bad input, unsupported file, no access). */
+  /** Gemini Notebook refused the request (bad input, unsupported file, no access). */
   | 'rejected'
   /** Notebook is full or a usage limit was hit. */
   | 'limit'

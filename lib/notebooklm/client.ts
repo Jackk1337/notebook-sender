@@ -7,17 +7,17 @@ import { BATCHEXECUTE_PATH, PROJECT_ROW, RPC, params } from './rpc-ids';
 function errorForStatus(status: number | null, action: string): NlmError {
   switch (status) {
     case 16: // UNAUTHENTICATED
-      return new NlmError('auth', 'Sign in to NotebookLM to continue.');
+      return new NlmError('auth', 'Sign in to Gemini Notebook to continue.');
     case 7: // PERMISSION_DENIED
-      return new NlmError('rejected', `NotebookLM couldn't access this item (${action}).`);
+      return new NlmError('rejected', `Gemini Notebook couldn't access this item (${action}).`);
     case 8: // RESOURCE_EXHAUSTED
-      return new NlmError('limit', 'This notebook is full, or you have reached a NotebookLM limit.');
+      return new NlmError('limit', 'This notebook is full, or you have reached a Gemini Notebook limit.');
     default:
-      return new NlmError('rejected', `NotebookLM rejected the request (${action}${status ? `, code ${status}` : ''}).`);
+      return new NlmError('rejected', `Gemini Notebook rejected the request (${action}${status ? `, code ${status}` : ''}).`);
   }
 }
 
-/** Talks to NotebookLM on behalf of one Google account (`account` is the authuser index). */
+/** Talks to Gemini Notebook on behalf of one Google account (`account` is the authuser index). */
 export class NotebookLMClient {
   private tokens: Tokens | null = null;
   private reqId = 100000 + Math.floor(Math.random() * 900000);
@@ -52,7 +52,7 @@ export class NotebookLMClient {
     } catch (err) {
       console.warn('[send-to-notebooklm] request failed', rpcId, err);
       this.tokens = null;
-      throw new NlmError('network', "Couldn't reach NotebookLM. Check your connection.");
+      throw new NlmError('network', "Couldn't reach Gemini Notebook. Check your connection.");
     }
 
     // Expired tokens: fetch fresh ones and try once more.
@@ -60,14 +60,14 @@ export class NotebookLMClient {
       this.tokens = null;
       return this.rpc(rpcId, payload, sourcePath, false);
     }
-    if (res.status === 401 || res.status === 403) throw new NlmError('auth', 'Sign in to NotebookLM to continue.');
-    if (res.status === 429) throw new NlmError('limit', 'NotebookLM is rate-limiting requests. Try again in a minute.');
-    if (!res.ok) throw new NlmError('network', `NotebookLM returned HTTP ${res.status}.`);
+    if (res.status === 401 || res.status === 403) throw new NlmError('auth', 'Sign in to Gemini Notebook to continue.');
+    if (res.status === 429) throw new NlmError('limit', 'Gemini Notebook is rate-limiting requests. Try again in a minute.');
+    if (!res.ok) throw new NlmError('network', `Gemini Notebook returned HTTP ${res.status}.`);
 
     const outcome = extractRpcResult(parseFrames(await res.text()), rpcId);
     if (outcome.kind === 'result') return outcome.data;
     if (outcome.kind === 'error') throw errorForStatus(outcome.status, rpcId);
-    throw new NlmError('network', 'NotebookLM sent an answer this extension does not understand.');
+    throw new NlmError('network', 'Gemini Notebook sent an answer this extension does not understand.');
   }
 
   async listNotebooks(): Promise<Notebook[]> {
@@ -79,7 +79,7 @@ export class NotebookLMClient {
   async createNotebook(title: string): Promise<Notebook> {
     const data = await this.rpc(RPC.createNotebook, params.createNotebook(title));
     const nb = parseProjectRow(data);
-    if (!nb) throw new NlmError('network', 'NotebookLM created the notebook but sent back an unexpected answer.');
+    if (!nb) throw new NlmError('network', 'Gemini Notebook created the notebook but sent back an unexpected answer.');
     return { ...nb, title: nb.title || title };
   }
 

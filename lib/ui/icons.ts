@@ -1,6 +1,6 @@
 /**
  * The extension's own glyph: a notebook with an arrow going in. Original artwork,
- * deliberately not Google's NotebookLM logo (trademark), but in the same visual
+ * deliberately not Google's Gemini Notebook logo (trademark), but in the same visual
  * language as Material Symbols so it sits naturally next to Google's icons.
  * Paths are on a 24×24 grid.
  */

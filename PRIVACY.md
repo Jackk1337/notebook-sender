@@ -2,7 +2,7 @@
 
 _Last updated: 7 December 2026_
 
-This extension sends content you choose to **your own** Google NotebookLM account. It has no servers of its own, and its developer never receives your data.
+This extension sends content you choose to **your own** Google Gemini Notebook account. It has no servers of its own, and its developer never receives your data.
 
 ## What the extension reads
 
@@ -37,7 +37,7 @@ None of it is synced to us or shared.
 
 ## Limited Use
 
-Notebook Sender's use of information complies with the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), including the Limited Use requirements. Data is used only to provide the extension's single purpose: sending content you choose to your NotebookLM notebooks.
+Notebook Sender's use of information complies with the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), including the Limited Use requirements. Data is used only to provide the extension's single purpose: sending content you choose to Gemini Notebook.
 
 ## Contact
 

@@ -4,13 +4,14 @@ import { GLYPH_PATH, svg } from './icons';
 
 /** Where to put the button: inside `parent`, before `before` (or at the end), or floating. */
 export type Anchor =
-  | { parent: Element; before?: Node | null; size?: number }
+  | { parent: Element; before?: Node | null; size?: number; expand?: 'left' | 'right' }
   | { floating: true; position?: Partial<Pick<CSSStyleDeclaration, 'top' | 'right' | 'bottom' | 'left'>> };
 
 export interface ButtonOptions {
   /** Unique per app, e.g. "gmail". */
   id: string;
-  tooltip?: string;
+  /** Shown when the button expands on hover. */
+  label?: string;
   /** Called on every DOM change (throttled). Return null when the button shouldn't show. */
   findAnchor: () => Anchor | null;
   onClick: (button: ButtonHandle) => void | Promise<void>;
@@ -24,18 +25,17 @@ export interface ButtonHandle {
 const ATTR = 'data-send-to-notebooklm';
 
 /** Shadow-root contents of the button (exported for the visual preview). */
-export function buttonMarkup(tooltip = 'Send to NotebookLM'): string {
+export function buttonMarkup(label = 'Send to Gemini Notebook'): string {
   return `
     <style>${BUTTON_CSS}</style>
-    <button type="button" aria-label="${tooltip}"><span class="badge">${svg(GLYPH_PATH)}</span><span class="label">${tooltip}</span></button>
-    <span class="tooltip" role="tooltip">${tooltip}</span>`;
+    <button type="button" aria-label="${label}"><span class="badge">${svg(GLYPH_PATH)}</span><span class="label">${label}</span></button>`;
 }
 
 function createButton(opts: ButtonOptions, anchor: Anchor): ButtonHandle {
   const host = document.createElement('span');
   host.setAttribute(ATTR, opts.id);
   const root = host.attachShadow({ mode: 'open' });
-  root.innerHTML = buttonMarkup(opts.tooltip);
+  root.innerHTML = buttonMarkup(opts.label);
 
   if ('floating' in anchor) {
     host.setAttribute('variant', 'pill');
@@ -46,6 +46,7 @@ function createButton(opts: ButtonOptions, anchor: Anchor): ButtonHandle {
     });
   } else {
     host.style.margin = '0 2px';
+    if (anchor.expand) host.setAttribute('expand', anchor.expand);
     if (anchor.size) host.style.setProperty('--stn-size', `${anchor.size}px`);
   }
 

@@ -30,7 +30,7 @@ export default defineContentScript({
         const supported = selected.filter(isSupportedDriveFile);
         const skipped = selected.length - supported.length;
         if (!supported.length) {
-          showToast('NotebookLM can add Google Docs, Slides, Sheets and PDFs. None of the selected files are one of those.', {
+          showToast('Gemini Notebook can add Google Docs, Slides, Sheets and PDFs. None of the selected files are one of those.', {
             error: true,
           });
           return;
@@ -53,7 +53,7 @@ export default defineContentScript({
                 failed++;
               }
             }
-            if (failed === supported.length) throw new Error("NotebookLM couldn't add the selected files.");
+            if (failed === supported.length) throw new Error("Gemini Notebook couldn't add the selected files.");
             const notes = [];
             if (failed) notes.push(`${failed} file${failed > 1 ? 's' : ''} couldn't be added`);
             if (skipped) notes.push(`${skipped} unsupported file${skipped > 1 ? 's were' : ' was'} skipped`);

@@ -45,7 +45,7 @@ export function Picker(props: PickerProps) {
   const [newTitle, setNewTitle] = useState('');
   const searchRef = useRef<HTMLInputElement>(null);
 
-  // Show the cached list straight away, then refresh it from NotebookLM.
+  // Show the cached list straight away, then refresh it from Gemini Notebook.
   useEffect(() => {
     let cancelled = false;
     (async () => {
@@ -145,7 +145,7 @@ export function Picker(props: PickerProps) {
       class="dialog"
       role="dialog"
       aria-modal="true"
-      aria-label="Send to NotebookLM"
+      aria-label="Send to Gemini Notebook"
       onKeyDown={onKeyDown}
       onKeyUp={(e) => e.stopPropagation()}
       onKeyPress={(e) => e.stopPropagation()}
@@ -200,9 +200,9 @@ export function Picker(props: PickerProps) {
         <div class="banner" role="alert">
           {error.code === 'auth' ? (
             <>
-              You're not signed in to NotebookLM with this Google account.{' '}
+              You're not signed in to Gemini Notebook with this Google account.{' '}
               <a href={signInUrl} target="_blank" rel="noopener">
-                Open NotebookLM
+                Open Gemini Notebook
               </a>
             </>
           ) : (

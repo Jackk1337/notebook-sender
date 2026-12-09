@@ -41,7 +41,7 @@ export function classifyUrl(href: string | undefined): PageKind {
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return 'unsupported';
   if (url.hostname === 'chromewebstore.google.com') return 'unsupported';
   if (youtubeVideoUrl(href)) return 'youtube';
-  // Addresses NotebookLM's servers can't reach: send the page text instead of the link.
+  // Addresses Gemini Notebook's servers can't reach: send the page text instead of the link.
   if (
     url.hostname === 'localhost' ||
     /^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(url.hostname) ||

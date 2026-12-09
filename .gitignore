@@ -4,3 +4,7 @@ node_modules
 stats.html
 *.log
 store/preview/dist
+
+# Local unzipped test copies
+/notebook-sender/
+/*.zip

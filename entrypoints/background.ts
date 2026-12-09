@@ -9,7 +9,7 @@ import { toSerializedError, type Result } from '@/lib/types';
 const CONTEXT_MENU_ID = 'send-selection';
 
 export default defineBackground(() => {
-  // NotebookLM expects requests from its own page. Requests from the background
+  // Gemini Notebook expects requests from its own page. Requests from the background
   // worker (tabId -1) would otherwise carry a chrome-extension:// Origin.
   browser.declarativeNetRequest
     .updateSessionRules({
@@ -36,7 +36,7 @@ export default defineBackground(() => {
   browser.runtime.onInstalled.addListener(() => {
     browser.contextMenus.create({
       id: CONTEXT_MENU_ID,
-      title: 'Send selection to NotebookLM',
+      title: 'Send selection to Gemini Notebook',
       contexts: ['selection'],
     });
   });

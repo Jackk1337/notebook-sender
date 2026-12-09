@@ -49,74 +49,70 @@ const TOKENS = `
 `;
 
 /** Round icon button, matching Workspace toolbar buttons (40px, circular hover state). */
+/**
+ * Toolbar button. At rest: a 40px circle holding a small blue tile with a white glyph,
+ * so it stands out from Google's grey icons. On hover/focus it slides out into a pill
+ * reading "Send to Gemini Notebook". The host keeps its 40px slot in Google's toolbar
+ * and the button is positioned over it, so expanding never pushes Google's buttons around.
+ * expand="left" grows leftwards (for spots with something on the right, e.g. next to Share).
+ */
 export const BUTTON_CSS = `
   ${TOKENS}
-  :host { display: inline-flex; align-items: center; vertical-align: middle; position: relative; }
+  :host {
+    display: inline-flex; vertical-align: middle; position: relative; flex: none;
+    width: var(--stn-size, 40px); height: var(--stn-size, 40px);
+  }
   button {
     all: unset;
     box-sizing: border-box;
-    width: var(--stn-size, 40px);
+    position: absolute; top: 0; left: 0;
     height: var(--stn-size, 40px);
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--stn-on-surface-variant);
+    max-width: var(--stn-size, 40px);
+    padding: 0 calc((var(--stn-size, 40px) - 24px) / 2);
+    border-radius: calc(var(--stn-size, 40px) / 2);
+    display: inline-flex; align-items: center; gap: 10px;
+    overflow: hidden; white-space: nowrap;
+    color: var(--stn-on-primary-container);
     cursor: pointer;
-    position: relative;
-    transition: background-color 120ms;
+    transition: max-width 240ms cubic-bezier(0.2, 0, 0, 1), background-color 150ms, box-shadow 150ms;
   }
-  button:hover { background: var(--stn-surface-hover); }
-  button:active { background: var(--stn-surface-press); }
-  button:focus-visible { outline: 2px solid var(--stn-primary); outline-offset: -2px; }
+  :host([expand="left"]) button { left: auto; right: 0; flex-direction: row-reverse; }
+  button:hover, button:focus-visible {
+    max-width: 300px;
+    background: var(--stn-primary-container);
+    box-shadow: 0 1px 2px rgba(0,0,0,.2), 0 2px 6px 1px rgba(0,0,0,.1);
+    z-index: 2147483000;
+  }
+  button:active { filter: brightness(0.96); }
+  button:focus-visible { outline: 2px solid var(--stn-primary); outline-offset: 1px; }
   button[aria-busy="true"] { pointer-events: none; opacity: 0.6; }
-  /* A small blue tile with a white glyph, like an app icon, so it stands out
-     from Google's grey toolbar icons without looking out of place. */
+
   .badge {
+    flex: none;
     width: 24px; height: 24px; border-radius: 7px;
     background: var(--stn-primary); color: var(--stn-on-primary);
     display: inline-flex; align-items: center; justify-content: center;
     box-shadow: 0 1px 2px rgba(0,0,0,.2);
   }
   .badge svg { width: 16px; height: 16px; fill: currentColor; }
-  button:hover .badge { box-shadow: 0 1px 3px rgba(0,0,0,.3); }
 
-  /* Pill variant with a label (used for floating fallbacks). */
+  .label {
+    font: 500 14px/20px ${FONT}; letter-spacing: 0.1px;
+    padding-right: 6px;
+    opacity: 0; transition: opacity 120ms;
+  }
+  :host([expand="left"]) .label { padding: 0 0 0 6px; }
+  button:hover .label, button:focus-visible .label { opacity: 1; transition-delay: 60ms; }
+
+  /* Floating fallback: always-expanded pill (used when no toolbar spot is found). */
+  :host([variant="pill"]) { width: auto; height: auto; }
   :host([variant="pill"]) button {
-    width: auto;
-    padding: 0 20px 0 16px;
-    gap: 8px;
-    border-radius: 16px;
-    height: 56px;
+    position: static; max-width: none; height: 56px;
+    padding: 0 20px 0 16px; border-radius: 16px;
     background: var(--stn-primary-container);
-    color: var(--stn-on-primary-container);
-    font: 500 14px/20px ${FONT};
     box-shadow: 0 1px 3px rgba(0,0,0,.3), 0 4px 8px 3px rgba(0,0,0,.15);
   }
-  :host([variant="pill"]) button:hover { filter: brightness(0.97); }
-  .label { display: none; }
-  :host([variant="pill"]) .label { display: inline; }
-
-  /* Google-style tooltip: small dark label below the button after a short delay. */
-  .tooltip {
-    position: absolute;
-    top: calc(100% + 4px);
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--stn-tooltip-bg);
-    color: var(--stn-surface);
-    font: 500 12px/16px ${FONT};
-    letter-spacing: 0.1px;
-    padding: 4px 8px;
-    border-radius: 4px;
-    white-space: nowrap;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 100ms;
-    z-index: 2147483647;
-  }
-  :host([variant="pill"]) .tooltip { display: none; }
-  button:hover + .tooltip, button:focus-visible + .tooltip { opacity: 1; transition-delay: 500ms; }
+  :host([variant="pill"]) .label { opacity: 1; padding: 0; }
 `;
 
 export const PICKER_CSS = `

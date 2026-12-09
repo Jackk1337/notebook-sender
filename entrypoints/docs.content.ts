@@ -21,7 +21,8 @@ export default defineContentScript({
         if (!parseDocsUrl(location.href)) return null;
         const share = firstVisible(SHARE_BUTTON);
         if (!share?.parentElement) return null;
-        return { parent: share.parentElement, before: share, size: 40 };
+        // Share is on our right, so grow leftwards over the empty title-bar space.
+        return { parent: share.parentElement, before: share, size: 40, expand: 'left' };
       },
       onClick: () => {
         const file = parseDocsUrl(location.href);
@@ -31,7 +32,7 @@ export default defineContentScript({
           itemLabel: `${KIND_LABEL[file.kind]} · ${title}`,
           accountHint: file.account,
           onSend: async (notebook) => {
-            // First choice: a real Drive source, which NotebookLM can re-sync later.
+            // First choice: a real Drive source, which Gemini Notebook can re-sync later.
             try {
               await callBackground('addSource', {
                 account: file.account,
@@ -45,7 +46,7 @@ export default defineContentScript({
 
             // Fallback: export as text/CSV (same origin, so the page's cookies apply) and add a copy.
             const res = await fetch(exportUrl(file), { credentials: 'include' }).catch(() => null);
-            if (!res?.ok) throw new Error("NotebookLM couldn't add this file, and it couldn't be exported as text.");
+            if (!res?.ok) throw new Error("Gemini Notebook couldn't add this file, and it couldn't be exported as text.");
             const content = (await res.text()).trim();
             if (!content) throw new Error('This file looks empty.');
             const sheet = file.kind === 'spreadsheets' ? activeSheetName() : null;

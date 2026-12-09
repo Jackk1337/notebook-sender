@@ -30,9 +30,9 @@ type View =
   | { kind: 'done'; notebook: Notebook; note?: string };
 
 const GOOGLE_APP_HINTS: Record<string, string> = {
-  'mail.google.com': 'Open an email and use the NotebookLM button in Gmail’s toolbar.',
-  'chat.google.com': 'Open a conversation and use the NotebookLM button in its header.',
-  'drive.google.com': 'Select files and use the NotebookLM button in Drive’s selection bar.',
+  'mail.google.com': 'Open an email and use the Gemini Notebook button in Gmail’s toolbar.',
+  'chat.google.com': 'Open a conversation and use the Gemini Notebook button in its header.',
+  'drive.google.com': 'Select files and use the Gemini Notebook button in Drive’s selection bar.',
 };
 
 async function readPageText(tabId: number): Promise<PageText> {
@@ -127,7 +127,7 @@ async function describeActiveTab(): Promise<View> {
                 return;
               } catch (err) {
                 if (err instanceof NlmError && (err.code === 'auth' || err.code === 'limit')) throw err;
-                // NotebookLM couldn't fetch it (login wall, paywall…): send what you can see instead.
+                // Gemini Notebook couldn't fetch it (login wall, paywall…): send what you can see instead.
               }
             }
             const page = await readPageText(tabId);
