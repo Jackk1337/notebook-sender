@@ -65,7 +65,7 @@ Privacy policy: https://jackk1337.github.io/notebook-sender/privacy.html
 Notebook Sender is an independent project, not affiliated with or endorsed by Google. Gemini Notebook, NotebookLM, Gmail, Google Docs, Google Sheets, Google Slides, Google Chat and Google Drive are trademarks of Google LLC.
 ```
 
-**Store icon:** `public/icon/128.png`
+**Store icon:** `store/images/store-icon-128.png` (128×128, with 96×96 artwork and 16px transparent padding as the store asks. Don't use `public/icon/128.png`, which fills the whole square and would look oversized in the store.)
 
 **Screenshots** (1280×800, in this order):
 1. `store/images/1-docs.png`
