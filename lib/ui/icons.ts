@@ -1,11 +1,19 @@
 /**
- * The extension's own glyph: a notebook with an arrow going in. Original artwork,
- * deliberately not Google's Gemini Notebook logo (trademark), but in the same visual
- * language as Material Symbols so it sits naturally next to Google's icons.
- * Paths are on a 24×24 grid.
+ * Notebook Sender's mark: a white "N" drawn with round strokes on a gradient tile.
+ * Original artwork. The lavender-to-blue gradient nods to Gemini Notebook's colours
+ * without copying Google's icon. The N is stroked, not filled: render it with
+ * `glyphSvg()`, not `svg()`. Paths are on a 24×24 grid.
  */
-export const GLYPH_PATH =
-  'M6 2h11a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm0 2v16h11a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1H6Zm4.3 3.3 1.4-1.4L16.8 11l-5.1 5.1-1.4-1.4 2.7-2.7H7v-2h5.99l-2.69-2.7Z';
+export const GLYPH_N_PATH = 'M7 18V6l10 12V6';
+export const GLYPH_STROKE_WIDTH = 2.4;
+
+/** Brand gradient used for the tile behind the N (button, menu item, picker, app icon). */
+export const BRAND_GRADIENT = 'linear-gradient(135deg, #a593ff 0%, #5aa9ff 50%, #2f6bff 100%)';
+
+export function glyphSvg(size?: number): string {
+  const dims = size ? ` width="${size}" height="${size}"` : '';
+  return `<svg viewBox="0 0 24 24"${dims} aria-hidden="true" fill="none" stroke="currentColor" stroke-width="${GLYPH_STROKE_WIDTH}" stroke-linecap="round" stroke-linejoin="round"><path d="${GLYPH_N_PATH}"/></svg>`;
+}
 
 export const SEARCH_PATH =
   'M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5Zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14Z';

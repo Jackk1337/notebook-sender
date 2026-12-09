@@ -3,7 +3,7 @@ import { callBackground } from '../messages';
 import { NOTEBOOKLM_ORIGIN } from '../notebooklm/rpc-ids';
 import { getCachedNotebooks, getRecentIds, markRecent, resolveAccount } from '../storage';
 import { toSerializedError, type Notebook, type SerializedError } from '../types';
-import { ADD_PATH, CHECK_PATH, CLOSE_PATH, GLYPH_PATH, SEARCH_PATH } from './icons';
+import { ADD_PATH, CHECK_PATH, CLOSE_PATH, GLYPH_N_PATH, GLYPH_STROKE_WIDTH, SEARCH_PATH } from './icons';
 
 export interface PickerChoice {
   id: string;
@@ -153,7 +153,9 @@ export function Picker(props: PickerProps) {
     >
       <header>
         <span class="glyph">
-          <Icon path={GLYPH_PATH} />
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width={GLYPH_STROKE_WIDTH} stroke-linecap="round" stroke-linejoin="round">
+            <path d={GLYPH_N_PATH} />
+          </svg>
         </span>
         <div class="text">
           <h2>Add to notebook</h2>

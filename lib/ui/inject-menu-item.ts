@@ -1,5 +1,5 @@
 import type { ContentScriptContext } from 'wxt/utils/content-script-context';
-import { GLYPH_PATH } from './icons';
+import { BRAND_GRADIENT, glyphSvg } from './icons';
 import { isVisible } from './inject-button';
 
 const ATTR = 'data-send-to-notebooklm-item';
@@ -31,10 +31,11 @@ function menuIcon(): HTMLElement {
     width: '20px',
     height: '20px',
     borderRadius: '6px',
-    background: '#0b57d0',
+    background: BRAND_GRADIENT,
+    color: '#fff',
     flex: 'none',
   });
-  tile.innerHTML = `<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" style="fill:#fff"><path d="${GLYPH_PATH}"/></svg>`;
+  tile.innerHTML = glyphSvg(14);
   return tile;
 }
 

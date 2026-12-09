@@ -46,13 +46,13 @@ body { font-family: 'Fira Sans', 'DejaVu Sans', sans-serif; color: #1f1f1f; -web
 /* Promo tile 440x280 */
 .tile {
   width: 440px; height: 280px; overflow: hidden; padding: 36px;
-  background: linear-gradient(135deg, #0b57d0 0%, #0842a0 100%); color: #fff;
+  background: linear-gradient(135deg, #7d6bf0 0%, #3f8cf5 55%, #2456e0 100%); color: #fff;
   display: flex; flex-direction: column; justify-content: center; gap: 14px;
 }
 .tile .row { display: flex; align-items: center; gap: 14px; }
 .tile img { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
 .tile h1 { font-size: 34px; margin: 0; font-weight: 700; letter-spacing: -0.3px; }
-.tile p { font-size: 18px; line-height: 1.4; margin: 0; color: #d3e3fd; }
+.tile p { font-size: 18px; line-height: 1.4; margin: 0; color: #eef3ff; }
 
 /* Button-state check scene */
 .ghost-icon { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; }

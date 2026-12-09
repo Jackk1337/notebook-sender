@@ -5,6 +5,8 @@
  * already loaded by Workspace pages, and @font-face works across shadow roots.
  */
 
+import { BRAND_GRADIENT } from './icons';
+
 const FONT = `"Google Sans Text", "Google Sans", Roboto, Arial, sans-serif`;
 
 const TOKENS = `
@@ -90,11 +92,11 @@ export const BUTTON_CSS = `
   .badge {
     flex: none;
     width: 24px; height: 24px; border-radius: 7px;
-    background: var(--stn-primary); color: var(--stn-on-primary);
+    background: ${BRAND_GRADIENT}; color: #fff;
     display: inline-flex; align-items: center; justify-content: center;
     box-shadow: 0 1px 2px rgba(0,0,0,.2);
   }
-  .badge svg { width: 16px; height: 16px; fill: currentColor; }
+  .badge svg { width: 16px; height: 16px; }
 
   .label {
     font: 500 14px/20px ${FONT}; letter-spacing: 0.1px;
@@ -147,11 +149,12 @@ export const PICKER_CSS = `
   /* Only the notebook list may shrink when the dialog is short; everything else keeps its height. */
   header, .segmented, .search, .banner, footer { flex: none; }
   header .glyph {
-    flex: none; width: 36px; height: 36px; border-radius: 50%;
-    background: var(--stn-primary-container); color: var(--stn-on-primary-container);
+    flex: none; width: 36px; height: 36px; border-radius: 11px;
+    background: ${BRAND_GRADIENT}; color: #fff;
     display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,.2);
   }
-  header .glyph svg { width: 20px; height: 20px; fill: currentColor; }
+  header .glyph svg { width: 22px; height: 22px; }
   header .text { min-width: 0; flex: 1; }
   h2 { margin: 0; font: 400 22px/28px "Google Sans", ${FONT}; }
   .subtitle {

@@ -1,6 +1,6 @@
 import type { ContentScriptContext } from 'wxt/utils/content-script-context';
 import { BUTTON_CSS } from './styles';
-import { GLYPH_PATH, svg } from './icons';
+import { glyphSvg } from './icons';
 
 /** Where to put the button: inside `parent`, before `before` (or at the end), or floating. */
 export type Anchor =
@@ -35,7 +35,7 @@ const ATTR = 'data-send-to-notebooklm';
 export function buttonMarkup(label = 'Send to Gemini Notebook'): string {
   return `
     <style>${BUTTON_CSS}</style>
-    <button type="button" aria-label="${label}"><span class="badge">${svg(GLYPH_PATH)}</span><span class="label">${label}</span></button>`;
+    <button type="button" aria-label="${label}"><span class="badge">${glyphSvg()}</span><span class="label">${label}</span></button>`;
 }
 
 function createButton(opts: ButtonOptions, anchor: Anchor): ButtonHandle {
