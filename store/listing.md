@@ -24,29 +24,45 @@ Upload `.output/notebook-sender-<version>-chrome.zip`, built with `npm run zip`.
 **Description:**
 
 ```
-Works with Gemini Notebook (formerly NotebookLM). Send what you're reading in Google Workspace, or anywhere on the web, to a notebook in Gemini Notebook in one click.
+Send anything you're reading to Gemini Notebook in one click.
 
-WHERE IT WORKS
-• Gmail: a button in the open email's toolbar. Send just that message, or the whole thread with every reply.
-• Google Docs, Slides and Sheets: a button next to Share adds the file as a linked Google Drive source, so Gemini Notebook can keep it in sync.
-• Google Drive: select Docs, Slides, Sheets or PDFs and send them together.
-• Any web page or YouTube video: click the toolbar icon. Sends the link, or the page text when a site needs you to be signed in.
-• Selected text: right-click → Send selection to Gemini Notebook.
-• Google Chat: coming soon. Send a single message, or a whole thread, from a message's ⋮ menu.
+Stop copying and pasting into your notebooks. Notebook Sender adds a "Send to Gemini Notebook" button right where you work in Google Workspace, and to every other page through the toolbar icon. Works with Gemini Notebook (formerly NotebookLM).
 
-PICK A NOTEBOOK
-Search your notebooks, see the ones you used recently first, or create a new notebook on the spot. You'll see a confirmation when it's added.
+✉️ GMAIL
+Open any email and click the button in the toolbar. Send just that message, or the whole thread with every reply, sender and date.
+
+📄 DOCS, SLIDES & SHEETS
+A button next to Share adds the file as a linked Google Drive source, so Gemini Notebook can keep it in sync as the document changes.
+
+📁 DRIVE
+Select Docs, Slides, Sheets or PDFs and send them together in one go.
+
+🌐 ANY WEB PAGE OR YOUTUBE VIDEO
+Click the toolbar icon to send the link. On pages that need you to be signed in, send the page text instead.
+
+✂️ SELECTED TEXT
+Highlight anything, right-click, and choose "Send selection to Gemini Notebook".
+
+💬 GOOGLE CHAT: COMING SOON
+Send a single message, or a whole thread.
+
+PICK A NOTEBOOK IN SECONDS
+• Search all your notebooks
+• See recently used notebooks first
+• Create a new notebook without leaving the page
+
+FEELS NATIVE
+The button matches Google's own design, sits quietly in the toolbar, and expands when you hover over it. Works with multiple signed-in Google accounts.
 
 PRIVATE BY DESIGN
-• Content goes straight from your browser to your own Gemini Notebook, using your existing Google sign-in.
-• No servers in between, no analytics, no tracking, no ads.
-• Nothing is read until you click.
-• Works with multiple signed-in Google accounts.
+• Content goes straight from your browser to your own Gemini Notebook, using your existing Google sign-in
+• No servers in between, no analytics, no tracking, no ads
+• Nothing is read until you click
+• Open source: https://github.com/Jackk1337/notebook-sender
 
-OPEN SOURCE
-https://github.com/Jackk1337/notebook-sender
+Privacy policy: https://jackk1337.github.io/notebook-sender/privacy.html
 
-Notebook Sender is an independent project, not affiliated with or endorsed by Google. Gemini Notebook, Gmail, Google Docs, Google Sheets, Google Slides, Google Chat and Google Drive are trademarks of Google LLC.
+Notebook Sender is an independent project, not affiliated with or endorsed by Google. Gemini Notebook, NotebookLM, Gmail, Google Docs, Google Sheets, Google Slides, Google Chat and Google Drive are trademarks of Google LLC.
 ```
 
 **Store icon:** `public/icon/128.png`
